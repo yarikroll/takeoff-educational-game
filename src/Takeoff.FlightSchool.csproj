@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <Version>1.0.0</Version>
+    <RootNamespace>Takeoff</RootNamespace>
+    <DebugType>none</DebugType>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GameDir Condition="'$(GameDir)' == ''">$(MSBuildThisFileDirectory)..\..\SimplePlanes</GameDir>
+    <Managed>$(GameDir)\SimplePlanes_Data\Managed</Managed>
+  </PropertyGroup>
+  <Target Name="VerifyReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(Managed)\Assembly-CSharp.dll')" Text="Specify -p:GameDir=... pointing to the installed SimplePlanes folder."/>
+  </Target>
+  <ItemGroup>
+    <Reference Include="$(Managed)\Assembly-CSharp.dll;$(Managed)\Jundroo.*.dll;$(Managed)\UnityEngine*.dll">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
