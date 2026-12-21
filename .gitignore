@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+*.pdb
+*.log
+*.dll
+!dist/Takeoff.FlightSchool.dll
+SimplePlanes*/
+*.unitypackage
+*.exe
