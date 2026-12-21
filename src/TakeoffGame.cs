@@ -25,7 +25,7 @@ namespace Takeoff
             if (stage == 3 && (_missingAircraft || _unknownThrust || _engines?.Count == 0))
             {
                 Title("RUNWAY TEST");
-                Words("Add wings and a forward-facing engine in the designer, then reopen Flight School. Or try the trainer.", 80, 170);
+                Words("Add wings and a forward-facing engine in the designer, then reopen this panel. Or try the trainer.", 80, 170);
                 Next("TRY TRAINER", () => MissionBrief(0));
                 return;
             }
@@ -180,6 +180,7 @@ namespace Takeoff
                     -163, 90 + 65*i, 326, 53, () => MissionBrief(stage));
             }
             Words($"Best ratings   {total} / 9\nSelect a flight to improve your score.", 289, 96);
+            Words("By Bekaidar and Yaroslav", 375, 30, 16);
             Next("FLIGHT CHECK", () => Show(0));
         }
     }

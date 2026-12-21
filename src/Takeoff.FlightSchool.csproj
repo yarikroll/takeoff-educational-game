@@ -4,6 +4,10 @@
     <LangVersion>9.0</LangVersion>
     <Nullable>enable</Nullable>
     <Version>1.0.0</Version>
+    <Authors>Bekaidar and Yaroslav</Authors>
+    <Company>Bekaidar and Yaroslav</Company>
+    <Product>takeoff-educational-game</Product>
+    <AssemblyTitle>takeoff-educational-game</AssemblyTitle>
     <RootNamespace>Takeoff</RootNamespace>
     <DebugType>none</DebugType>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>

@@ -1,4 +1,4 @@
-# What Flight School estimates
+# What takeoff-educational-game estimates
 
 All calculations use SI units. The designer snapshot includes loaded mass, the game's wing area and span, and the installed engine modifiers. The snapshot refreshes on reopening the panel. The example trainer has a fixed thrust rating. Flaps and cargo in missions change only the lesson.
 

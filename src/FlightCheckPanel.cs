@@ -17,7 +17,7 @@ namespace Takeoff
             if (_missingAircraft)
             {
                 Title("CHECK YOUR WINGS");
-                Words("I couldn't read the mass and wingspan of this plane. Check that it has wings, or enter its measurements.", 85, 155);
+                Words("We couldn't read the mass and wingspan of this plane. Check that it has wings, or enter its measurements.", 85, 155);
                 Click(_panel, "Use example trainer", -142, 300, 284, 46, Example);
                 Next("ENTER DETAILS", () => Edit(0, (string[])_values.Clone()));
                 return;
@@ -275,7 +275,7 @@ namespace Takeoff
                   "Longer, narrower wings can reduce induced drag. Efficiency e describes how evenly the wing uses its span compared with an ideal lift distribution.", "induced-drag-coefficient"),
                 ("ENGINE POWER", "Jets report rated thrust. For a propeller we estimate thrust from engine power, propeller diameter and airspeed.",
                   "Try moving the airspeed slider, then open Plane Details and Engine and Air. At higher speeds, the same propeller power gives less thrust.", "propellers"),
-                ("TEST YOUR DESIGN", "Open Flight School in the designer to copy mass, wing area and span. Reopen it after changing the aircraft.",
+                ("TEST YOUR DESIGN", "Press F2 in the designer to copy mass, wing area and span. Reopen the panel after changing the aircraft.",
                   "This is a low-speed estimate for level flight. It assumes standard air. Test balance, controls and takeoff distance in the game.", "")
             };
             var lesson = pages[n];

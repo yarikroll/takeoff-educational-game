@@ -1,4 +1,6 @@
-# Takeoff · Flight School for SimplePlanes
+# takeoff-educational-game
+
+A SimplePlanes add-on by **Bekaidar and Yaroslav**.
 
 Pick a liftoff speed, launch, and watch the runway disappear. Can you get airborne before you run out of pavement? Bring your own plane from the designer and see how wings and engines change the answer.
 
@@ -10,7 +12,7 @@ This unofficial add-on requires your own copy of SimplePlanes. Tested on the Win
 
 1. Close SimplePlanes. Download and extract the ZIP.
 2. Open PowerShell in the extracted folder containing `Install.ps1`. Replace the example path below with the folder containing your game executable.
-3. Run the command, start SimplePlanes and choose **Flight School → Takeoff**.
+3. Run the command, start SimplePlanes and choose **takeoff-educational-game → Takeoff**.
 
 ```powershell
 .\Install.ps1 -GameDir "C:\Games\SimplePlanes"

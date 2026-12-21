@@ -1,6 +1,6 @@
 # Design critique
 
-A calculator can answer whether an aircraft has enough lift, yet the player can finish without making a single decision. Takeoff asks players to commit to a speed before the runway starts moving. The debrief links the outcome to a change they can test.
+A calculator can answer whether an aircraft has enough lift, yet the player can finish without making a single decision. In takeoff-educational-game, players commit to a speed before the runway starts moving. The debrief links the outcome to a change they can test.
 
 | Problem in the first version | Change in this build | How to evaluate it |
 | --- | --- | --- |
@@ -8,7 +8,7 @@ A calculator can answer whether an aircraft has enough lift, yet the player can 
 | Opening several windows hides the aircraft and competes with the game's menus. | Use a native menu page, a compact designer panel and one primary action. Put equations behind an explicit choice. | A new player should see the plane and know how to begin without a keyboard shortcut. |
 | A passive verdict has little replay value. | Let the player choose a speed, then introduce cargo, flaps and wind. | Try changing only one control after a missed takeoff. The outcome should be explainable. |
 | Failure can feel arbitrary. | The replay shows speed and remaining distance. The debrief separates insufficient speed, insufficient power and runway overruns. **Why?** shows the actual margin. | A player should be able to predict which adjustment helps before the second launch. |
-| A perfect trainer score says little about the player's plane. | Use the same force model on a design imported from the hangar. | Change a wing or engine, reopen Flight School and try the same strip. |
+| A perfect trainer score says little about the player's plane. | Use the same force model on a design imported from the hangar. | Change a wing or engine, reopen the panel and try the same strip. |
 
 ## What still needs playtesting
 

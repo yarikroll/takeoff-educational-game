@@ -15,11 +15,11 @@ namespace Takeoff
         public static void Initialize()
         {
             if (_instance != null) return;
-            var host = new GameObject("Takeoff Flight School");
+            var host = new GameObject("takeoff-educational-game");
             DontDestroyOnLoad(host);
             _instance = host.AddComponent<SchoolHost>();
             host.AddComponent<FlightSchool>();
-            Debug.Log("[Takeoff] Flight School ready.");
+            Debug.Log("[takeoff-educational-game] Ready.");
         }
 
         private void LateUpdate() => BlockControls(FlightSchool.PanelOpen);

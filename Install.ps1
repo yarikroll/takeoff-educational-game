@@ -28,8 +28,8 @@ if (!$index.names -or !$initializers.root -or $index.names.Count -ne $index.type
 }
 $registered = [array]::IndexOf($index.names, "$assembly.dll")
 $hooks = @($initializers.root | Where-Object { $_.assemblyName -eq $assembly })
-if (($registered -ge 0) -ne ($hooks.Count -eq 1) -or $hooks.Count -gt 1) { throw 'Inconsistent Takeoff registration. Check the registry files.' }
-if ($Uninstall -and $registered -lt 0) { Write-Output 'Takeoff is not installed.'; return }
+if (($registered -ge 0) -ne ($hooks.Count -eq 1) -or $hooks.Count -gt 1) { throw 'Inconsistent takeoff-educational-game registration. Check the registry files.' }
+if ($Uninstall -and $registered -lt 0) { Write-Output 'takeoff-educational-game is not installed.'; return }
 if (!$Uninstall -and $registered -lt 0 -and (Test-Path -LiteralPath $dll)) { throw 'A DLL with this name already exists without a registration.' }
 $old = if (Test-Path -LiteralPath $dll) { [IO.File]::ReadAllBytes($dll) }
 if (!$Uninstall) {
@@ -64,5 +64,5 @@ try {
     elseif (Test-Path -LiteralPath $dll) { Remove-Item -LiteralPath $dll }
     throw
 }
-if ($Uninstall) { Write-Output 'Takeoff removed.' } else { Write-Output 'Installed. Open Flight School from the main menu.' }
+if ($Uninstall) { Write-Output 'takeoff-educational-game removed.' } else { Write-Output 'Installed. Open takeoff-educational-game from the main menu.' }
 Write-Output "Backup saved at $snapshot"

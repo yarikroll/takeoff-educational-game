@@ -40,7 +40,7 @@ namespace Takeoff
             catch (Exception ex)
             {
                 model.Skip();
-                Debug.LogWarning("[Flight School] Unsupported engine data. " + ex.Message);
+                Debug.LogWarning("[takeoff-educational-game] Unsupported engine data. " + ex.Message);
             }
             return model;
         }

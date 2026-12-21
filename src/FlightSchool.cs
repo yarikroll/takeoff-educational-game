@@ -13,7 +13,7 @@ namespace Takeoff
     // and page transitions follow SimplePlanes. Its page types are assembly-internal.
     public sealed partial class FlightSchool : MonoBehaviour
     {
-        private const string School = "FLIGHT SCHOOL";
+        private const string School = "takeoff-educational-game";
         private static readonly string[] Lessons = { "FLIGHT CHECK", "TRY THE MATH", "DESIGN QUIZ", "HOW IT WORKS", "TAKEOFF" };
         private static readonly Type? MainType = typeof(Assets.Scripts.Scenes.SceneManager).Assembly
             .GetType("Assets.Scripts.Menu.LevelMenu.MainPageScript");
@@ -76,27 +76,36 @@ namespace Takeoff
                 if (main == null || !(Call(main, "get_Buttons") is IList buttons) || buttons.Count < 2) return;
                 _menuAttempted = true;
                 try { InstallMenu(main, buttons); }
-                catch (Exception ex) { Debug.LogError("[Flight School] Could not add menu page. " + ex); }
+                catch (Exception ex) { Debug.LogError("[takeoff-educational-game] Could not add menu page. " + ex); }
             }
             if (!_registered && SimplePlanesBridge.IsInDesigner && SimplePlanesBridge.GetDesignerAircraft() != null)
             {
                 try
                 {
                     _registered = Assets.Game.UserInterfaceModService.Instance
-                        .CreateDesignerButton(SchoolIcon(), "Flight School", ToggleOverlay) != null;
+                        .CreateDesignerButton(SchoolIcon(), School, ToggleOverlay) != null;
                 }
                 catch (Exception ex)
                 {
-                    Debug.LogWarning("[Flight School] Designer toolbar unavailable. " + ex.Message);
+                    Debug.LogWarning("[takeoff-educational-game] Designer toolbar unavailable. " + ex.Message);
                     _nextAttempt = Time.unscaledTime + 4;
                 }
             }
+        }
+
+        private static void FitTitle(Text label)
+        {
+            label.horizontalOverflow = HorizontalWrapMode.Wrap;
+            label.resizeTextMaxSize = label.fontSize;
+            label.resizeTextMinSize = 14;
+            label.resizeTextForBestFit = true;
         }
 
         private void InstallMenu(Component main, IList buttons)
         {
             var page = (Component)Call(main, "CreateListPage", School);
             var title = (Text)Field(page, "_titleText");
+            FitTitle(title);
             var description = (Text)Field(page, "_description");
             _heading = title.font;
             _body = description.font;
@@ -125,6 +134,7 @@ namespace Takeoff
             });
             Show(4);
             var entry = (Component)Call(main, "AddButton", School, "");
+            FitTitle((Text)Field(entry, "_text"));
             // The game's factory appends after Quit. Rotate positions to put the new item after Play.
             var insert = ((Component)buttons[1]!).transform.localPosition;
             for (int i = 2; i < buttons.Count; ++i)
@@ -203,7 +213,7 @@ namespace Takeoff
             }
             catch (Exception ex)
             {
-                Debug.LogWarning("[Flight School] Could not read wing data. " + ex.Message);
+                Debug.LogWarning("[takeoff-educational-game] Could not read wing data. " + ex.Message);
                 return false;
             }
         }
