@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a reproducible problem with the add-on.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: Please do not include SimplePlanes game files, private data or credentials.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the lesson, mission and actions that led to the problem.
+      placeholder: "1. Open...\n2. Select...\n3. Observe..."
+    validations:
+      required: true
+  - type: input
+    id: game-version
+    attributes:
+      label: SimplePlanes version and build
+      placeholder: For example, Windows GOG Mono
+    validations:
+      required: true
+  - type: input
+    id: addon-version
+    attributes:
+      label: Add-on version
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant error or log text
+      description: Remove personal information before sharing.
+      render: text
+    validations:
+      required: false

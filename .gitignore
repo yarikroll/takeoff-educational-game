@@ -2,6 +2,7 @@ bin/
 obj/
 .vs/
 *.user
+*.suo
 *.pdb
 *.log
 *.dll
@@ -9,3 +10,7 @@ obj/
 SimplePlanes*/
 *.unitypackage
 *.exe
+TestResults/
+artifacts/
+.DS_Store
+Thumbs.db
