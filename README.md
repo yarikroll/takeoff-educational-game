@@ -1,6 +1,6 @@
 # takeoff-educational-game
 
-A SimplePlanes add-on by **Bekaidar and Yaroslav**.
+A SimplePlanes add-on by **Bekaidar and Iaroslav**.
 
 Pick a liftoff speed, launch, and watch the runway disappear. Can you get airborne before you run out of pavement? Bring your own plane from the designer and see how wings and engines change the answer.
 
