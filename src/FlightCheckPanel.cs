@@ -189,75 +189,75 @@ namespace Takeoff
         {
             Page();
             var f = Plane;
-            bool weight = step == 0;
-            string unit = weight ? "N" : "m/s";
-            double target = weight ? f.Mass * 9.81 : f.StallSpeed;
-            Title(weight ? "HOW HEAVY IS IT?" : "HOW SLOW CAN IT FLY?");
-            Words(weight ? $"Your plane has a mass of {f.Mass:G6} kg. What is its weight in newtons?"
-                         : "Find the stall speed. That's the slowest speed that can support the plane in level flight.", 58, 88);
-            Words(weight ? "Weight = mass × gravity\nUse 9.81 for gravity."
-                         : $"Take the square root of\n(2 × {f.Weight:G6}) / ({f.Density:G5} × {f.Area:G5} × {f.ClMax:G4})", 146, 78, 21);
-            var field = NumberField(weight ? "Weight (N)" : "Stall speed (m/s)", 232, "");
+            int limit = (int)Math.Min(12, Math.Ceiling(f.StallSpeed * 1.1));
+            var task = LessonsBank.Problem(f, step, limit > 1 ? UnityEngine.Random.Range(1, limit) : 0);
+            Title(task.Title);
+            Words(task.Prompt, 58, 88);
+            Words(task.Formula, 146, 78, 21);
+            var field = NumberField(task.Label, 232, "");
             var feedback = Words("", 280, 66, 19);
-            string solution = weight ? $"{f.Mass:G6} × 9.81 = {target:G6} N"
-                : $"Stall speed = {target:G5} m/s";
             bool done = false;
             Button next = null!;
-            next = Click(_stack, "CHECK ANSWER", -200, 420, 400, 60, () =>
-            {
-                if (done) { if (weight) MathTask(1); else Show(0); return; }
-                if (FlightCheck.IsClose(field.text, target, unit)) Finish("Correct!  ");
-                else feedback.text = weight ? "Multiply mass by gravity. Try again." : "Divide first, then take the square root.";
-            }, true, Blue, 42);
             void Finish(string prefix)
             {
+                if (done) return;
                 done = true;
                 field.readOnly = true;
-                feedback.text = prefix + solution;
-                next.GetComponentInChildren<Text>().text = weight ? "NEXT QUESTION" : "FLIGHT CHECK";
+                feedback.text = $"{prefix}{task.Answer:G6} {task.Unit}";
+                next.GetComponentInChildren<Text>().text = step == 5 ? "PLAY AIRLIFT" : "NEXT QUESTION";
             }
-            Click(_panel, "Show answer", -155, 351, 310, 42, () => Finish(""));
+            next = Click(_stack, "CHECK ANSWER", -200, 420, 400, 60, () =>
+            {
+                if (done) { if (step < 5) MathTask(step+1); else Show(5); return; }
+                if (FlightCheck.IsClose(field.text, task.Answer, task.Unit)) Finish("Correct!  ");
+                else feedback.text = task.Hint;
+            }, true, Blue, 42);
+            Click(_panel, "Show answer", -155, 351, 310, 42, () => Finish("Answer   "));
         }
 
-        private static readonly (string Prompt, string[] Options, int Answer, string Why)[] Questions = {
-            ("Your plane stalls just before landing. Which change helps it fly more slowly?",
-             new[] { "Add cargo", "Increase wing area", "Shorten the wings" }, 1,
-             "A bigger wing can support the same weight at a lower speed."),
-            ("Your engine can't keep up with drag. What happens if you keep the plane level?",
-             new[] { "It slows down", "It speeds up", "Speed stays the same" }, 0,
-             "Drag pulls harder than the engine pushes, so airspeed falls."),
-            ("You add cargo without changing the wings. How does stall speed change?",
-             new[] { "It stays the same", "It falls", "It rises" }, 2,
-             "More weight needs more lift. The same wings now need more speed."),
-            ("Your plane passes the flight check but keeps pitching down. What should you check?",
-             new[] { "Runway length", "Balance and trim", "Fuel color" }, 1,
-             "A plane can still rotate even when forces balance. Check the center of mass and elevator."),
-            ("You roll at 30 m/s into a 10 m/s headwind. What is your airspeed?",
-             new[] { "40 m/s", "30 m/s", "20 m/s" }, 0,
-             "The air moves toward you, so the wings feel 30 + 10 m/s."),
-            ("You double airspeed without changing air density, wing area or lift coefficient. How much lift do you get?",
-             new[] { "Half as much", "Twice as much", "Four times as much" }, 2,
-             "Lift depends on speed squared. Two times two is four.")
-        };
+        private readonly System.Random _random = new System.Random();
+        private int[] _round = Array.Empty<int>();
+        private int _points;
+
+        private void StartQuiz()
+        {
+            _round = LessonsBank.Draw(_random, 5, _round.Length == 0 ? -1 : _round[0]);
+            _points = 0;
+            Quiz(0);
+        }
 
         private void Quiz(int n)
         {
             Page();
-            var q = Questions[n];
-            Title($"DESIGN QUIZ   {n+1} / {Questions.Length}");
-            Words(q.Prompt, 58, 95, 21);
-            var feedback = Words("", 313, 89, 19);
-            for (int i = 0; i < q.Options.Length; i++)
+            var q = LessonsBank.Questions[_round[n]];
+            Title($"DESIGN QUIZ   {n+1} / {_round.Length}");
+            Words(q.Prompt, 58, 97, 21);
+            var feedback = Words("", 308, 97, 19);
+            bool answered = false;
+            var buttons = new Button[3];
+            int offset = _random.Next(3);
+            for (int i = 0; i < buttons.Length; i++)
             {
-                int option = i;
-                Click(_panel, q.Options[i], -168, 161 + 51*i, 336, 44, () =>
+                int option = (i + offset) % 3;
+                buttons[i] = Click(_panel, q.Options[option], -168, 158 + 50*i, 336, 44, () =>
                 {
-                    feedback.text = (q.Answer == option ? "Correct! " : "Try again. ") + q.Why;
+                    if (answered) return;
+                    answered = true;
+                    bool correct = q.Answer == option;
+                    if (correct) _points++;
+                    for (int j = 0; j < buttons.Length; j++)
+                    {
+                        var b = buttons[j];
+                        b.transition = Selectable.Transition.None;
+                        b.interactable = false;
+                        b.image.color = (j + offset) % 3 == q.Answer ? new Color32(33,130,89,255) : new Color(.22f,.25f,.3f);
+                    }
+                    feedback.text = (correct ? "Correct! " : q.Options[q.Answer] + ". ") + q.Why;
+                    if (n+1 < _round.Length) Next("NEXT QUESTION", () => Quiz(n+1));
+                    else Next($"SCORE {_points}/5   PLAY AGAIN", StartQuiz);
                 });
             }
-            Next(n < Questions.Length - 1 ? "NEXT QUESTION" : "TRY AGAIN", () => Quiz((n+1) % Questions.Length));
         }
-
         private void Guide(int n)
         {
             Page();
@@ -275,6 +275,12 @@ namespace Takeoff
                   "Longer, narrower wings can reduce induced drag. Efficiency e describes how evenly the wing uses its span compared with an ideal lift distribution.", "induced-drag-coefficient"),
                 ("ENGINE POWER", "Jets report rated thrust. For a propeller we estimate thrust from engine power, propeller diameter and airspeed.",
                   "Try moving the airspeed slider, then open Plane Details and Engine and Air. At higher speeds, the same propeller power gives less thrust.", "propellers"),
+                ("RUNWAY WIND", "Airspeed measures flow past the wings. Ground speed measures how fast the runway passes under the wheels.",
+                  "At 30 m/s airspeed a 6 m/s headwind means rolling at 24 m/s. Turn around and you need 36 m/s. Try Airlift to see how much runway that costs.", ""),
+                ("CARGO", "Wing loading is weight divided by wing area. Loading the same wings with more supplies raises stall speed.",
+                  $"Your wing loading is {f.Weight/f.Area:G4} N/m². Add 21% more mass and stall speed rises 10%, because lift depends on speed squared.", "lift-equation"),
+                ("TURNING", "Banking tilts the lift force. Part pulls you around the turn, leaving less to hold you up.",
+                  "In a steady level turn at 60 degrees of bank, only half the lift points up. You need twice the lift and stall speed rises about 41%.", ""),
                 ("TEST YOUR DESIGN", "Press F2 in the designer to copy mass, wing area and span. Reopen the panel after changing the aircraft.",
                   "This is a low-speed estimate for level flight. It assumes standard air. Test balance, controls and takeoff distance in the game.", "")
             };

@@ -75,7 +75,7 @@ namespace Takeoff
 
         private void Launch(RunwayChallenge mission)
         {
-            var attempt = mission.Launch(_picks[mission.Stage]);
+            var attempt = mission.Launch(mission.Stage == 4 ? Math.Ceiling(mission.Goal) : _picks[mission.Stage]);
             Page();
             Title(mission.Title);
             var speed = Words("", 91, 50, 31);
@@ -100,7 +100,7 @@ namespace Takeoff
                 if (!PanelOpen && _page != null && Mathf.Abs(_page.transform.localPosition.x) > 2)
                 {
                     _roll = null;
-                    MissionBrief(m.Stage);
+                    if (m.Stage == 4) CargoBrief(); else MissionBrief(m.Stage);
                     yield break;
                 }
                 float progress = Mathf.Clamp01(elapsed / duration) * (a.Frames.Count-1);
@@ -124,6 +124,7 @@ namespace Takeoff
         private void Debrief(RunwayChallenge m, RunwayChallenge.Attempt a)
         {
             Page();
+            if (m.Stage == 4) { CargoResult(m, a); return; }
             bool success = a.Outcome == Finish.Airborne;
             if (success && m.Stage < 3 && a.Stars > PlayerPrefs.GetInt(Key(m.Stage), 0))
             {

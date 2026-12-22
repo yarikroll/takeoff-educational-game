@@ -14,7 +14,7 @@ namespace Takeoff
     public sealed partial class FlightSchool : MonoBehaviour
     {
         private const string School = "takeoff-educational-game";
-        private static readonly string[] Lessons = { "FLIGHT CHECK", "TRY THE MATH", "DESIGN QUIZ", "HOW IT WORKS", "TAKEOFF" };
+        private static readonly string[] Lessons = { "FLIGHT CHECK", "TRY THE MATH", "DESIGN QUIZ", "HOW IT WORKS", "TAKEOFF", "AIRLIFT" };
         private static readonly Type? MainType = typeof(Assets.Scripts.Scenes.SceneManager).Assembly
             .GetType("Assets.Scripts.Menu.LevelMenu.MainPageScript");
         private const BindingFlags Members = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
@@ -143,6 +143,18 @@ namespace Takeoff
             entry.transform.SetSiblingIndex(((Component)buttons[0]!).transform.GetSiblingIndex() + 1);
             buttons.RemoveAt(buttons.Count - 1);
             buttons.Insert(1, entry);
+            // Hide the stock About entry only for this menu instance.
+            for (int i = 0; i < buttons.Count; i++)
+            {
+                var item = (Component)buttons[i]!;
+                var label = item.GetComponentInChildren<Text>(true);
+                if (label == null || !string.Equals(label.text.Trim(), "About", StringComparison.OrdinalIgnoreCase)) continue;
+                item.gameObject.SetActive(false);
+                for (int j = buttons.Count - 1; j > i; j--)
+                    ((Component)buttons[j]!).transform.localPosition = ((Component)buttons[j-1]!).transform.localPosition;
+                buttons.RemoveAt(i);
+                break;
+            }
             _main = main;
             _page = page;
         }
@@ -176,7 +188,7 @@ namespace Takeoff
             for (int i = 0; i < Lessons.Length; i++)
             {
                 int n = i;
-                _tabs[i] = Click(frame, Lessons[i], -200 + 202 * (i % 2), 65 + 50 * (i / 2), i == 4 ? 400 : 198, 45, () => Show(n), true, Dark, 26);
+                _tabs[i] = Click(frame, Lessons[i], -200 + 202 * (i % 2), 65 + 50 * (i / 2), 198, 45, () => Show(n), true, Dark, 26);
             }
             _view = Rect(frame, "Activity", -200, 220, 400, 480);
             PanelOpen = true;
@@ -233,8 +245,9 @@ namespace Takeoff
             {
                 case 0: Check(); break;
                 case 1: MathTask(0); break;
-                case 2: Quiz(0); break;
+                case 2: StartQuiz(); break;
                 case 3: Guide(0); break;
+                case 5: StartAirlift(); break;
                 case 4: MissionBrief(PanelOpen ? 3 : _stage); break;
             }
         }

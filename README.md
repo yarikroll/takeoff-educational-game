@@ -37,7 +37,15 @@ The first three missions use a trainer. Aim for three medals in each by lifting 
 
 Choose **Check My Plane** to open the designer. Use the graduation cap or **F2** to reopen the panel after changes. **Flight Check** reads mass, wing geometry and engines. The speed slider tests level flight. **Takeoff** runs the design trial. Test actual handling separately with SimplePlanes' flight controls.
 
-**Try the Math** checks weight and stall speed. **Design Quiz** gives feedback on six design decisions. **How It Works** includes short lessons and optional links to NASA Glenn.
+## Airlift
+
+Choose **Airlift** to deliver supplies across three changing airstrips. Each crate weighs 60 kg. Watch the automatic liftoff speed change as you load the trainer. You get two tries per stop and keep the better delivery. Bank a win or risk a heavier load. The game saves your best total locally.
+
+## Practice
+
+**Design Quiz** draws five different questions from 18 and explains each answer. **Try the Math** uses your aircraft for six calculations, from weight to ground speed in a headwind. **How It Works** adds lessons on turns, cargo and runway wind alongside the NASA Glenn links.
+
+While installed, the add-on hides the English About button in the main menu. Uninstalling restores it. The original SimplePlanes credits remain in the base game.
 
 ## Build from source
 
