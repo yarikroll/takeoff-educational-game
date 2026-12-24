@@ -4,7 +4,7 @@
   <img src="docs/images/logo.png" alt="takeoff-educational-game logo" width="112">
 </p>
 
-<h1 align="center">takeoff-educational-game</h1>
+<h1 align="center">takeoff-educational game</h1>
 
 <p align="center">A SimplePlanes flight-school add-on that teaches takeoff decisions through interactive lessons and runway challenges.</p>
 
@@ -28,7 +28,7 @@ This is a desktop add-on for SimplePlanes; it does not run in a browser.
 
 ## About
 
-takeoff-educational-game is an unofficial add-on for SimplePlanes. Choose an airspeed, launch down a runway, and use the debrief to understand what happened. Bring a design from the aircraft designer to check its wings, engines and takeoff performance. The add-on also includes interactive lessons, quizzes and cargo-delivery challenges.
+takeoff-educational game is an unofficial add-on for SimplePlanes. Choose an airspeed, launch down a runway, and use the debrief to understand what happened. Bring a design from the aircraft designer to check its wings, engines and takeoff performance. The add-on also includes interactive lessons, quizzes and cargo-delivery challenges.
 
 > **What you'll learn**
 >
@@ -67,7 +67,7 @@ Replace these placeholders with captures of the real game screens; capture notes
 
 ## How to play
 
-Open **takeoff-educational-game** from the SimplePlanes main menu and choose **Takeoff**. In the first three trainer missions, choose a liftoff speed at least 10% above stall speed and try to leave the runway before it ends. Cargo Run asks you to compare flaps-up and flaps-down takeoffs; Mountain Pass asks you to choose a headwind or tailwind. Your Plane tests the current aircraft on a 550 m runway. The rating rewards takeoff speeds close to the mission target.
+Open **takeoff-educational game** from the SimplePlanes main menu and choose **Takeoff**. In the first three trainer missions, choose a liftoff speed at least 10% above stall speed and try to leave the runway before it ends. Cargo Run asks you to compare flaps-up and flaps-down takeoffs; Mountain Pass asks you to choose a headwind or tailwind. Your Plane tests the current aircraft on a 550 m runway. The rating rewards takeoff speeds close to the mission target.
 
 In Airlift, choose a cargo load (each crate adds 60 kg), then try to deliver it on each of three airstrips. You get two attempts per stop; the better load counts. The game saves your best ratings and Airlift total locally. Other activities include Flight Check, Try the Math, Design Quiz and How It Works; each quiz round draws five questions from a bank of 18.
 
@@ -95,7 +95,7 @@ Close SimplePlanes, [download and extract the repository](https://github.com/yar
 .\Install.ps1 -GameDir "C:\Games\SimplePlanes"
 ```
 
-Replace the example path with the folder containing the game executable. The installer copies the plugin from `dist`, registers it in the game's Unity startup files and saves backups in `TakeoffBackup` under the game folder. Start SimplePlanes and choose **takeoff-educational-game → Takeoff**.
+Replace the example path with the folder containing the game executable. The installer copies the plugin from `dist`, registers it in the game's Unity startup files and saves backups in `TakeoffBackup` under the game folder. Start SimplePlanes and choose **takeoff-educational game → Takeoff**.
 
 While installed, the add-on hides the English **About** button in the main menu; uninstalling restores it. The original SimplePlanes credits remain in the base game.
 
