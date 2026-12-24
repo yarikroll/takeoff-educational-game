@@ -1,6 +1,6 @@
 # README image guide
 
-Replace the placeholders with captures from the installed add-on. Keep the filenames unchanged so the README picks up the new images automatically.
+The screenshots and gameplay recording show the installed add-on in SimplePlanes. Keep the filenames unchanged so the README picks up the new images automatically.
 
 | File | Capture |
 | --- | --- |

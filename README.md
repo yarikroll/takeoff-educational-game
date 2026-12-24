@@ -23,7 +23,7 @@
 This is a desktop add-on for SimplePlanes; it does not run in a browser.
 
 <p align="center">
-  <img src="docs/images/gameplay.gif" alt="Gameplay recording placeholder" width="800">
+  <img src="docs/images/gameplay.gif" alt="First Solo takeoff with 83 m of runway remaining" width="800">
 </p>
 
 ## About
@@ -52,16 +52,14 @@ Read the [design critique](DESIGN.md) and [flight-model notes](MODEL.md) for mor
 
 ## Screenshots
 
-Replace these placeholders with captures of the real game screens; capture notes are in [`docs/images/README.md`](docs/images/README.md).
-
 <table>
   <tr>
-    <td><img src="docs/images/screenshot-1.png" alt="Flight School menu screenshot placeholder"></td>
-    <td><img src="docs/images/screenshot-2.png" alt="Flight Check screenshot placeholder"></td>
+    <td><img src="docs/images/screenshot-1.png" alt="Flight School activities and First Solo at 30 m/s"></td>
+    <td><img src="docs/images/screenshot-2.png" alt="Flight Check estimates level flight is possible at 40 m/s"></td>
   </tr>
   <tr>
-    <td><img src="docs/images/screenshot-3.png" alt="Runway challenge screenshot placeholder"></td>
-    <td><img src="docs/images/screenshot-4.png" alt="Airlift screenshot placeholder"></td>
+    <td><img src="docs/images/screenshot-3.png" alt="Three medals for a successful trainer takeoff"></td>
+    <td><img src="docs/images/screenshot-4.png" alt="Airlift with four crates on a 266 m runway"></td>
   </tr>
 </table>
 
@@ -132,7 +130,7 @@ The test command was run successfully in this environment using .NET runtime rol
 ```text
 .
 ├── .github/workflows/ci.yml   # Model test check
-├── docs/images/               # README image placeholders and capture notes
+├── docs/images/               # README images and capture notes
 ├── dist/                      # Packaged plugin DLL
 ├── src/                       # Unity add-on and flight model
 ├── tests/                     # NUnit model and lesson tests

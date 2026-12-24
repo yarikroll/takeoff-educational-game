@@ -30,4 +30,4 @@ Replace the example path with your installation directory. The plugin targets th
 
 ## Images and sounds
 
-Do not upload game files or third-party assets without permission. For README captures, replace the placeholders using the guidance in [`docs/images/README.md`](docs/images/README.md) and make sure you have permission to share the media.
+Do not upload game files or third-party assets without permission. For README captures, follow the guidance in [`docs/images/README.md`](docs/images/README.md) and make sure you have permission to share the media.
